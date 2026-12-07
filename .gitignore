@@ -1,0 +1,11 @@
+.DS_Store
+*.pkg
+*.dmg
+*.ppd
+*.bundle/
+*.app/
+releases/
+backups/
+build/
+root/
+HP_Extracted/
