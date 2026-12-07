@@ -1,0 +1,38 @@
+#!/bin/bash
+set -e
+
+PPD="/Library/Printers/PPDs/Contents/Resources/HP_M1136_Custom.ppd"
+
+URI=""
+
+for attempt in 1 2 3 4 5; do
+    URI=$(/usr/sbin/lpinfo -v | awk \
+    '/^direct usb:\/\// && /M1136/ {print $2; exit}')
+
+    [ -n "$URI" ] && break
+    sleep 2
+done
+
+if [ -z "$URI" ]; then
+    echo "Connect the HP M1136 and reinstall to configure it."
+    exit 1
+fi
+
+case "$URI" in
+    *usb-unidir=*) ;;
+    *\?*) URI="${URI}&usb-unidir=true" ;;
+    *) URI="${URI}?usb-unidir=true" ;;
+esac
+
+/usr/sbin/lpadmin -p HP_M1136 -E \
+-v "$URI" \
+-P "$PPD" \
+-D "HP LaserJet M1136 MFP" \
+-o PageSize=A4 \
+-o InputSlot=Auto \
+-o printer-is-shared=false
+
+/usr/sbin/cupsenable HP_M1136
+/usr/sbin/cupsaccept HP_M1136
+
+echo "HP M1136 configured successfully."

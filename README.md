@@ -79,3 +79,32 @@ This project investigates and resolves these issues using the original HP printe
 This is an independent, unofficial project and is not affiliated with HP or Apple.
 
 Original HP drivers remain the property of their respective copyright holders. The open-source license applies only to original project scripts, documentation and independently authored modifications.
+
+## Building from Source
+
+Download the original HP printer driver from HP's
+official support website.
+
+Extract the downloaded package using pkgutil:
+
+    pkgutil --expand-full HewlettPackardPrinterDrivers.pkg HP_Extracted
+
+Locate the extracted Payload directory.
+
+Build the Full Edition:
+
+    bash scripts/build.sh full "/path/to/Payload"
+
+Build the Lite Edition:
+
+    bash scripts/build.sh lite "/path/to/Payload"
+
+The generated installer will appear in the releases directory.
+
+### Redistribution
+
+Proprietary HP driver binaries are not included in this
+source repository. Users must obtain them separately from HP.
+
+The project license applies only to original scripts,
+documentation and independently authored modifications.
